@@ -1,158 +1,31 @@
-# 🔢 Sorting Algorithms in Python
+# Sorting Algorithms in Python
 
-A curated collection of classic **sorting algorithm implementations** in Python, designed for learning, comparison, and educational use.
+A learning collection demonstrating five classic comparison-based sorting algorithms.
 
----
+## Requirements
 
-## 📋 Table of Contents
+Python 3; standard library.
 
-1. [Overview](#overview)  
-2. [Algorithms Implemented](#algorithms-implemented)  
-3. [Installation & Setup](#installation--setup)  
-4. [Usage & Examples](#usage--examples)  
-5. [Performance Comparison](#performance-comparison)  
-6. [Code Structure](#code-structure)  
-7. [Testing](#testing)  
-8. [Contributing](#contributing)  
-9. [License](#license)
-
----
-
-## 💡 Overview
-
-This repository presents a series of **classical sorting algorithms** implemented in plain Python. Each algorithm includes:
-
-- Clean functional or class-based structure  
-- Docstrings and inline comments explaining the key steps  
-- Example usage and testcase scaffolding  
-
-Great for algorithm study, teaching, or benchmarking.
-
----
-
-## ✅ Algorithms Implemented
-
-- **Bubble Sort**  
-- **Insertion Sort**  
-- **Selection Sort**  
-- **Merge Sort**  
-- **Quick Sort**  
-- **Heap Sort**  
-- **Counting Sort** (integer arrays)  
-- **Radix Sort** (integer arrays)  
-- **TimSort**-like built on Python’s built-in `sorted()` (for reference)
-
----
-
-## ⚙️ Installation & Setup
+## Getting started
 
 ```bash
 git clone https://github.com/MisaghMomeniB/Sorting-Algorithms-Python.git
 cd Sorting-Algorithms-Python
-python3 --version # Requires Python 3.7+
-````
-
-No external dependencies—everything runs with the Python standard library.
-
----
-
-## 🚀 Usage & Examples
-
-Each algorithm script can be run directly or imported:
-
-```bash
-python bubble_sort.py
+python src/main.py
 ```
 
-Example of using it in your code:
+## Features and usage
 
-```python
-from merge_sort import merge_sort
+The driver runs bubble, selection, insertion, quick and merge sort on independent copies of [64,25,12,22,11]. Expected ascending result: [11,12,22,25,64]. Typical time complexity: bubble/selection/insertion O(n²), quick average O(n log n) and worst O(n²), merge O(n log n).
 
-arr = [5, 2, 9, 1, 5, 6]
-sorted_arr = merge_sort(arr)
-print(sorted_arr)  # [1, 2, 5, 5, 6, 9]
-```
+## Project structure
 
-Compare algorithms in `benchmark.py` with configurable input sizes:
+src/main.py — demonstration; src/bubble_sort.py, selection_sort.py, insertion_sort.py, quick_sort.py and merge_sort.py — algorithm modules.
 
-```bash
-python benchmark.py --size 10000 --runs 5
-```
+## Limitations and development notes
 
----
+The demo is not a benchmark. Add cases for empty arrays, duplicates, negative numbers and already sorted inputs; stability and memory usage depend on implementation.
 
-## 📊 Performance Comparison
+## Contributing
 
-Benchmarks are provided in `benchmark.py` to measure:
-
-* Time complexity (best/average/worst cases)
-* Memory usage
-* Behavior with randomized vs. nearly-sorted data
-
-Results output to console and saved as `benchmark_results.csv`.
-
----
-
-## 📁 Code Structure
-
-```
-Sorting-Algorithms-Python/
-├── bubble_sort.py
-├── insertion_sort.py
-├── selection_sort.py
-├── merge_sort.py
-├── quick_sort.py
-├── heap_sort.py
-├── counting_sort.py
-├── radix_sort.py
-├── tim_sort.py
-├── benchmark.py          # Compare runtimes
-└── README.md
-```
-
-Each algorithm implements:
-
-* A function (e.g., `def quick_sort(arr)`)
-* Docstrings explaining time/space complexity
-* Standalone `__main__` for demo
-
----
-
-## 🧪 Testing
-
-Basic assertions included in each algorithm’s `__main__`. To run all tests:
-
-```bash
-python benchmark.py --test
-```
-
-Or add **pytest** later:
-
-```bash
-pip install pytest
-pytest .
-```
-
----
-
-## 🤝 Contributing
-
-Contributions welcomed! Ideas:
-
-* Add additional sorts (e.g., Shell Sort, Bucket Sort)
-* Implement in in-place vs. functional variants
-* Enhance performance profiling
-* Add visualizations (e.g., Matplotlib animation)
-
-To contribute:
-
-1. Fork the repo
-2. Create a feature branch (`feature/...`)
-3. Submit a clean Pull Request with descriptive title
-
----
-
-## 📄 License
-
-Distributed under **MIT License**. See `LICENSE` file for details.
+Report issues with reproducible steps and submit focused pull requests describing the change and validation performed. Respect existing project licenses and attribution.
